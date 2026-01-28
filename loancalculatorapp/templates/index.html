@@ -1,11 +1,80 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mortgage Calculator</title>
+    <link rel="stylesheet" href="{% static 'loancalculatorapp/css/styles.css' %}">
 </head>
 <body>
-    <h1>HELLO KERALA</h1>
+
+<div class="page">
+    <div class="container">
+
+        <!-- LEFT FORM -->
+        <div class="section1">
+            <div class="top">
+                <h2>Mortgage Calculator</h2>
+                <a href="#">Clear All</a>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label>Mortgage Amount</label>
+                <div class="input-box">
+                    <span class="prefix">£</span>
+                    <input type="number" placeholder="Enter amount" name="amount">
+                </div>
+
+                <div class="row">
+                    <div>
+                        <label>Mortgage Term</label>
+                        <div class="input-box">
+                            <input type="number" placeholder="number of years" name="year">
+                            <span class="suffix">years</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label>Interest Rate</label>
+                        <div class="input-box">
+                            <input type="number" placeholder="percentage" name="rate">
+                            <span class="suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <label>Mortgage Type</label>
+
+                <label class="radio-box">
+                    <input type="radio" name="type" value="repayment">
+                    <remember>Repayment</remember>
+                </label>
+
+                <label class="radio-box">
+                    <input type="radio" name="type" value="interest">
+                    <remember>Interest Only</remember>
+                </label>
+                <button type="submit">
+                    Calculate Repayments
+                </button>
+            </form>
+        </div>
+
+        <!-- RIGHT RESULT -->
+        <div class="section2">
+            
+            <h3>Results shown here</h3>
+            <p>
+                Complete the form and click
+                <strong>“calculate repayments”</strong>
+                to see what your monthly repayments would be.
+            </p>
+        </div>
+
+    </div>
+</div>
+
 </body>
 </html>
